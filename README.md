@@ -1,7 +1,6 @@
 <img width="990" height="150" alt="Microsoft Agent-a-thon_banner_WEB_990x150" src="https://github.com/user-attachments/assets/5f550061-077d-421c-bba2-4a5820e72fad" />
 
-# Build and Scale AI Agents with Microsoft Foundry
-## The Level 3: Architect learning path 
+# Build and Scale AI Agents with Microsoft Foundry- Architect level 
  
 # Aviation Predictive AI Analytics
 
