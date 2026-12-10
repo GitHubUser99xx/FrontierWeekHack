@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" role="img" aria-labelledby="title description">
+  <title id="title">Investigate: look for supporting context</title>
+  <desc id="description">An illustrative document and magnifier with an open evidence link; it does not represent a real report.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#d4e0ea" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="10" y="10" width="340" height="400" rx="18" fill="#edf4fa"/>
+  <rect x="10" y="10" width="340" height="400" rx="18" fill="url(#grid)"/>
+  <rect x="26" y="26" width="308" height="42" rx="8" fill="#102b46"/>
+  <circle cx="48" cy="47" r="13" fill="#f2c45c"/>
+  <text x="48" y="52" fill="#102b46" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle">03</text>
+  <text x="70" y="52" fill="#fff" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="1">CAUSE NEEDS EVIDENCE</text>
+  <path d="M85 105h142l35 35v165H85z" fill="#d3e2ef" stroke="#496f91" stroke-width="2"/>
+  <path d="M75 96h142l35 35v165H75z" fill="#fff" stroke="#496f91" stroke-width="2.5"/>
+  <path d="M217 96v38h36" fill="#e6f0f8" stroke="#496f91" stroke-linejoin="round" stroke-width="2"/>
+  <text x="97" y="161" fill="#284c6d" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="1">CASE NOTES</text>
+  <path d="M98 180h112M98 198h112M98 216h82M98 245h70" stroke="#bdcddd" stroke-linecap="round" stroke-width="5"/>
+  <circle cx="231" cy="260" r="48" fill="#eaf3fa" fill-opacity=".92" stroke="#183c5e" stroke-width="8"/>
+  <path d="m265 294 42 42" stroke="#183c5e" stroke-linecap="round" stroke-width="13"/>
+  <path d="M210 257h42" stroke="#d29517" stroke-dasharray="5 6" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="208" cy="257" r="6" fill="#d29517"/>
+  <circle cx="254" cy="257" r="6" fill="#d29517"/>
+  <rect x="36" y="322" width="288" height="54" rx="10" fill="#102b46"/>
+  <text x="180" y="345" fill="#fff" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="1" text-anchor="middle">ILLUSTRATIVE ONLY</text>
+  <text x="180" y="363" fill="#cfe0ee" font-family="sans-serif" font-size="11" text-anchor="middle">No report or evidence depicted</text>
+</svg>

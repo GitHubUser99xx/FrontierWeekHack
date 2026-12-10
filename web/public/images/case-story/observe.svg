@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" role="img" aria-labelledby="title description">
+  <title id="title">Observe: illustrative aircraft and signal</title>
+  <desc id="description">A decorative aircraft silhouette above an abstract signal chart. Neither depicts an aircraft component.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#d4e0ea" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="signal" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#4f8fc2" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#4f8fc2" stop-opacity=".03"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="340" height="400" rx="18" fill="#edf4fa"/>
+  <rect x="10" y="10" width="340" height="400" rx="18" fill="url(#grid)"/>
+  <rect x="26" y="26" width="308" height="42" rx="8" fill="#102b46"/>
+  <circle cx="48" cy="47" r="13" fill="#f2c45c"/>
+  <text x="48" y="52" fill="#102b46" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle">01</text>
+  <text x="70" y="52" fill="#fff" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="1">ILLUSTRATIVE ONLY</text>
+  <path d="M178 100c-4 2-6 7-6 15l-42 14c-3 1-3 4 0 5l43-6 1 17-16 13 2 3 19-7 19 7 2-3-16-13 1-17 43 6c3-1 3-4 0-5l-42-14c0-8-2-13-6-15z" fill="#6e9fc8" stroke="#214c72" stroke-linejoin="round" stroke-width="2"/>
+  <path d="M63 165h234" stroke="#9eb4c9" stroke-dasharray="3 7" stroke-width="2"/>
+  <text x="180" y="185" fill="#45617b" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" text-anchor="middle">DECORATIVE AIRCRAFT SILHOUETTE</text>
+  <rect x="30" y="205" width="300" height="180" rx="12" fill="#fff" stroke="#b7c9d9" stroke-width="2"/>
+  <text x="48" y="231" fill="#284c6d" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="1">ILLUSTRATIVE SIGNAL</text>
+  <path d="M51 256H309M51 294H309M51 332H309M51 362H309" stroke="#e0e8ef" stroke-width="1.5"/>
+  <path d="M52 354V250M52 354H309" fill="none" stroke="#6b849b" stroke-width="2"/>
+  <path d="M57 337c23-1 25-16 44-14s24 18 42 13 26-44 45-39 24 31 43 24 24-27 43-21 22 17 35 12v42H57z" fill="url(#signal)"/>
+  <path d="M57 337c23-1 25-16 44-14s24 18 42 13 26-44 45-39 24 31 43 24 24-27 43-21 22 17 35 12" fill="none" stroke="#236ca4" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="188" cy="297" r="5" fill="#f2c45c" stroke="#805900" stroke-width="2"/>
+  <text x="180" y="376" fill="#45617b" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1.1" text-anchor="middle">SAMPLE ORDER · NO TIMESTAMPS</text>
+</svg>

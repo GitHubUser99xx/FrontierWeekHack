@@ -1,15 +1,19 @@
 :root {
-  color-scheme: dark;
-  --canvas: #06111a;
-  --panel: #0a1924;
-  --line: rgba(133, 171, 183, 0.17);
-  --text-primary: #edf3f2;
-  --text-muted: #9cabb0;
-  --text-dim: #71838b;
-  --teal: #62dccf;
-  --teal-dim: rgba(98, 220, 207, 0.42);
-  --amber-bright: #f0c27c;
-  --critical: #ff6868;
+  color-scheme: light;
+  --canvas: #f4f7fb;
+  --panel: #ffffff;
+  --line: #cfdae6;
+  --text-primary: #10243a;
+  --text-muted: #344b63;
+  --text-dim: #526980;
+  --blue: #1764c0;
+  --blue-pale: #e8f1fc;
+  --teal: #0b786f;
+  --teal-pale: #e4f4f1;
+  --amber: #805000;
+  --amber-pale: #fff3d8;
+  --critical: #b42318;
+  --critical-pale: #fff0ee;
   --font-display: "Aptos Display", "Bahnschrift", "Arial Narrow", sans-serif;
   --font-editorial: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --font-body: "Avenir Next", "Segoe UI Variable", "Segoe UI", sans-serif;
@@ -54,11 +58,11 @@ button {
 button:focus-visible,
 summary:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: 4px;
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
 }
 
 ::selection {
-  color: var(--canvas);
-  background: var(--teal);
+  color: var(--panel);
+  background: var(--blue);
 }

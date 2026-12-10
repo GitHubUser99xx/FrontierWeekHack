@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import { CASE_IDS, loadCaseBundle } from './caseData.js'
+import CaseExplorer from './CaseExplorer.jsx'
 
-const CASES = [
-  {
-    id: 'critical_missing_evidence',
-    name: 'Critical · Missing evidence',
-    shortName: 'Missing evidence',
-    index: '01',
+const CASE_PRESENTATION = {
+  critical_missing_evidence: {
+    name: 'Critical / missing evidence',
+    shortName: 'Critical / missing evidence',
   },
-  {
-    id: 'normal',
+  normal: {
     name: 'Normal operations',
     shortName: 'Normal operations',
-    index: '02',
   },
-]
+}
+
+const CASES = CASE_IDS.map((id) => ({ id, ...CASE_PRESENTATION[id] }))
 
 const EXPECTED_RESULTS = {
   critical_missing_evidence: {
@@ -34,30 +34,6 @@ const RESULT_ROWS = [
   { key: 'diagnosis_called', label: 'Diagnosis' },
   { key: 'review_status', label: 'Engineer review' },
 ]
-
-function isCaseBundle(value) {
-  if (
-    !value ||
-    value.schema_version !== 1 ||
-    value.mode !== 'scripted replay' ||
-    !value.cases
-  ) {
-    return false
-  }
-
-  return CASES.every(({ id }) => {
-    const item = value.cases[id]
-    return (
-      item &&
-      typeof item.severity === 'string' &&
-      typeof item.diagnosis_called === 'boolean' &&
-      typeof item.diagnosis === 'string' &&
-      typeof item.review_status === 'string' &&
-      Array.isArray(item.trace_events) &&
-      item.trace_events.every((event) => typeof event === 'string')
-    )
-  })
-}
 
 function formatResult(key, value) {
   if (key === 'diagnosis_called') {
@@ -83,19 +59,10 @@ function App() {
 
     async function loadCases() {
       try {
-        const response = await fetch(
+        const payload = await loadCaseBundle(
           `${import.meta.env.BASE_URL}cases.json`,
           { signal: controller.signal },
         )
-        if (!response.ok) {
-          throw new Error(`Case data could not be loaded (${response.status}).`)
-        }
-
-        const payload = await response.json()
-        if (!isCaseBundle(payload)) {
-          throw new Error('Case data does not match the supported replay schema.')
-        }
-
         setCaseBundle(payload)
       } catch (error) {
         if (!controller.signal.aborted) {
@@ -154,9 +121,6 @@ function App() {
 
   const selectedCase = caseBundle.cases[selectedCaseId]
   const expected = EXPECTED_RESULTS[selectedCaseId]
-  const evidenceEvent = selectedCase.trace_events.find((event) =>
-    event.toLowerCase().includes('evidence'),
-  )
   const diagnosisTitle = selectedCase.diagnosis_called
     ? formatResult('diagnosis', selectedCase.diagnosis)
     : 'Diagnosis not required'
@@ -170,98 +134,123 @@ function App() {
         <span aria-hidden="true">•</span> Not for aircraft maintenance
       </p>
 
-      <div className="dashboard-layout">
-        <aside className="case-rail" aria-label="Case navigation">
-          <div className="rail-heading">
-            <p className="eyebrow">REPLAY FILES</p>
-            <span className="case-count">02</span>
-          </div>
-          <p className="rail-caption">Select a scripted case</p>
-          <nav className="case-list" aria-label="Select a case">
-            {CASES.map((item) => {
-              const caseData = caseBundle.cases[item.id]
-              const isSelected = selectedCaseId === item.id
-
-              return (
-                <button
-                  className={`case-card${isSelected ? ' is-selected' : ''}`}
-                  type="button"
-                  key={item.id}
-                  aria-pressed={isSelected}
-                  aria-label={`${item.name}, ${caseData.severity} severity, ${caseData.review_status}`}
-                  onClick={() => setSelectedCaseId(item.id)}
-                >
-                  <span className="case-card-top">
-                    <span className="case-index">CASE {item.index}</span>
-                    <span
-                      className={`case-severity case-severity--${caseData.severity}`}
-                    >
-                      {caseData.severity}
-                    </span>
-                  </span>
-                  <span className="case-card-name">{item.shortName}</span>
-                  <span className="case-card-status">{caseData.review_status}</span>
-                </button>
-              )
-            })}
-          </nav>
-          <div className="rail-footnote">
-            <span className="rail-footnote-mark" aria-hidden="true">↳</span>
-            Local fixture only
-          </div>
-        </aside>
-
-        <main id="main-content" className="case-workspace">
+      <main id="main-content" className="case-workspace">
           <div className="workspace-heading">
             <div>
-              <p className="eyebrow">FLIGHT SYSTEMS / PREDICTIVE TRIAGE</p>
+              <p className="eyebrow">Aviation incident review</p>
               <p className="case-reference">
-                CASE ID <span>{selectedCase.case_id}</span>
+                Case ID <span>{selectedCase.case_id}</span>
               </p>
             </div>
             <span className="schema-label">
-              SCHEMA {String(caseBundle.schema_version).padStart(2, '0')}
+              Fixture schema {caseBundle.schema_version}
             </span>
+          </div>
+
+          <div className="incident-topline">
+            <section
+              className="incident-summary"
+              aria-labelledby="incident-heading"
+              data-severity={selectedCase.severity}
+            >
+              <div className="incident-summary-heading">
+                <div>
+                  <p className="eyebrow">Selected incident</p>
+                  <h1 id="incident-heading">
+                    {selectedCase.severity === 'critical'
+                      ? 'Critical anomaly'
+                      : 'Normal operations'}
+                  </h1>
+                </div>
+                <span className={`incident-state${selectedCase.severity === 'critical' ? ' incident-state--critical' : ' incident-state--normal'}`}>
+                  {formatResult('review_status', selectedCase.review_status)}
+                </span>
+              </div>
+              <div className="incident-facts">
+                <div>
+                  <span>Diagnosis</span>
+                  <strong>{diagnosisTitle}</strong>
+                </div>
+              </div>
+            </section>
+
+            <section className="scenario-selector" aria-labelledby="scenario-heading">
+              <div className="scenario-selector-heading">
+                <h2 id="scenario-heading">Scenarios</h2>
+                <span>{CASES.length} cases</span>
+              </div>
+              <nav className="scenario-cards" aria-label="Select a review scenario">
+                {CASES.map((item) => {
+                  const caseData = caseBundle.cases[item.id]
+                  const isSelected = selectedCaseId === item.id
+                  const outcome = [
+                    caseData.severity,
+                    caseData.diagnosis_called ? 'diagnosis called' : 'diagnosis skipped',
+                    caseData.review_status,
+                  ].join(' · ')
+
+                  return (
+                    <button
+                      className={`scenario-card${isSelected ? ' is-selected' : ''}`}
+                      type="button"
+                      key={item.id}
+                      aria-pressed={isSelected}
+                      aria-label={`${item.name}, ${caseData.severity} severity, ${caseData.review_status}`}
+                      onClick={() => setSelectedCaseId(item.id)}
+                    >
+                      <span className={`scenario-severity scenario-severity--${caseData.severity}`}>
+                        {caseData.severity}
+                      </span>
+                      <span className="scenario-card-title">{item.shortName}</span>
+                      <span className="scenario-card-outcome">{outcome}</span>
+                    </button>
+                  )
+                })}
+              </nav>
+            </section>
           </div>
 
           <div className="workspace-grid">
             <div className="primary-column">
-              <section
-                className="decision-panel"
-                aria-labelledby="decision-heading"
-                data-severity={selectedCase.severity}
-              >
-                <div className="decision-meta">
-                  <span className="decision-label">
-                    <span className="status-dot" aria-hidden="true" />
-                    DECISION SUMMARY
-                  </span>
-                  <span
-                    className={`review-status${selectedCase.review_status === 'pending engineer review' ? ' review-status--pending' : ''}`}
-                  >
-                    {formatResult('review_status', selectedCase.review_status)}
-                  </span>
-                </div>
+              <CaseExplorer key={selectedCase.case_id} fixture={selectedCase} />
 
-                <h1 id="decision-heading" className="severity-headline">
-                  {selectedCase.severity}
-                </h1>
-                <h2 className="diagnosis-heading">{diagnosisTitle}</h2>
-                <p className="decision-copy">
-                  {selectedCase.diagnosis_called
-                    ? 'A diagnostic result is recorded in this replay. Engineer review remains pending.'
-                    : 'This normal case records no diagnosis call and requires no engineer review.'}
-                </p>
+              <HandoffPanel selectedCase={selectedCase} />
 
-                <div className="evidence-status">
-                  <span className="evidence-label">EVIDENCE STATUS</span>
-                  <span
-                    className={`evidence-value${evidenceEvent ? ' evidence-value--noted' : ''}`}
-                  >
-                    {evidenceEvent || 'No evidence statement in this case trace'}
+              <details className="timeline-panel trace-drawer">
+                <summary className="trace-drawer-summary">
+                  <span>
+                    <span className="eyebrow">Recorded sequence</span>
+                    <span className="trace-drawer-title">Recorded event trace</span>
                   </span>
+                  <span className="trace-drawer-count">
+                    {String(selectedCase.trace_events.length).padStart(2, '0')} events
+                  </span>
+                </summary>
+                <div className="trace-drawer-content">
+                  <p className="timeline-intro">
+                    Verbatim fixture events in recorded order. No timestamps supplied.
+                  </p>
+                  {selectedCase.trace_events.length > 0 ? (
+                    <ol className="event-list">
+                      {selectedCase.trace_events.map((event, index) => (
+                        <li className="event-item" key={`${event}-${index}`}>
+                          <span className="event-marker" aria-hidden="true" />
+                          <span className="event-number">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <p>{event}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className="empty-trace">No trace events recorded.</p>
+                  )}
+                  <div className="timeline-foot">
+                    <span className="timeline-foot-line" aria-hidden="true" />
+                    <span>End of recorded trace</span>
+                  </div>
                 </div>
-              </section>
+              </details>
 
               <section
                 className="results-panel"
@@ -269,19 +258,18 @@ function App() {
               >
                 <div className="section-heading">
                   <div>
-                    <p className="eyebrow">BEHAVIOR CHECK</p>
+                    <p className="eyebrow">Behavior check</p>
                     <h2 id="results-heading">Expected vs actual</h2>
                   </div>
-                  <span className="section-index">01 / 02</span>
                 </div>
 
                 <div className="results-table-wrap">
                   <table className="results-table">
                     <thead>
                       <tr>
-                        <th scope="col">CHECK</th>
-                        <th scope="col">EXPECTED</th>
-                        <th scope="col">ACTUAL</th>
+                        <th scope="col">Check</th>
+                        <th scope="col">Expected</th>
+                        <th scope="col">Actual</th>
                         <th scope="col"><span className="sr-only">Result</span></th>
                       </tr>
                     </thead>
@@ -320,7 +308,7 @@ function App() {
               <details className="raw-data">
                 <summary>
                   <span>
-                    <span className="eyebrow">SOURCE OUTPUT</span>
+                    <span className="eyebrow">Source output</span>
                     <span className="raw-title">View raw case JSON</span>
                   </span>
                   <span className="raw-toggle" aria-hidden="true">+</span>
@@ -330,47 +318,12 @@ function App() {
                 </pre>
               </details>
             </div>
-
-            <aside className="timeline-panel" aria-labelledby="timeline-heading">
-              <div className="section-heading timeline-heading">
-                <div>
-                  <p className="eyebrow">RECORDED SEQUENCE</p>
-                  <h2 id="timeline-heading">Event trace</h2>
-                </div>
-                <span className="section-index">
-                  {String(selectedCase.trace_events.length).padStart(2, '0')}
-                </span>
-              </div>
-              <p className="timeline-intro">
-                Source events in recorded order. No timestamps supplied.
-              </p>
-              {selectedCase.trace_events.length > 0 ? (
-                <ol className="event-list">
-                  {selectedCase.trace_events.map((event, index) => (
-                    <li className="event-item" key={`${event}-${index}`}>
-                      <span className="event-marker" aria-hidden="true" />
-                      <span className="event-number">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <p>{event}</p>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p className="empty-trace">No trace events recorded.</p>
-              )}
-              <div className="timeline-foot">
-                <span className="timeline-foot-line" aria-hidden="true" />
-                <span>END OF TRACE</span>
-              </div>
-            </aside>
           </div>
-        </main>
-      </div>
+      </main>
 
       <footer className="page-footer">
-        <span>AVIATION PREDICTIVE INTELLIGENCE</span>
-        <span>STATIC REPLAY · READ ONLY</span>
+          <span>Aviation incident review</span>
+          <span>Static replay · read only</span>
       </footer>
     </div>
   )
@@ -380,18 +333,78 @@ function Header() {
   return (
     <header className="topbar">
       <a className="brand" href="#main-content" aria-label="Aviation intelligence home">
-        <span className="brand-mark" aria-hidden="true">
-          <span>A</span>
-        </span>
-        <span className="brand-name">
-          AVIATION <strong>INTELLIGENCE</strong>
-        </span>
+          <svg
+            className="aircraft-mark"
+            viewBox="0 0 96 52"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M47 3c-3 2-4 8-4 15L13 27c-3 1-3 4 0 5l30-4 1 11-11 7 1 2 14-5 14 5 1-2-11-7 1-11 30 4c3-1 3-4 0-5L53 18c0-7-1-13-4-15z" />
+            <path d="M18 37h60" />
+          </svg>
+          <span className="brand-name">
+            Aviation <strong>incident review</strong>
+            <small>Illustrative aircraft silhouette</small>
+          </span>
       </a>
       <div className="topbar-state">
-        <span className="topbar-light" aria-hidden="true" />
-        LOCAL REPLAY
+          <span className="topbar-state-mark" aria-hidden="true" />
+          Read-only review
       </div>
     </header>
+  )
+}
+
+function HandoffPanel({ selectedCase }) {
+  const isCritical = selectedCase.severity === 'critical'
+
+  return (
+    <section className="handoff-panel" aria-labelledby="handoff-heading">
+      <div className="handoff-heading">
+          <div>
+            <p className="eyebrow">Read-only summary</p>
+            <h2 id="handoff-heading">Engineer handoff</h2>
+          </div>
+          <span className="handoff-state">
+            {formatResult('review_status', selectedCase.review_status)}
+          </span>
+      </div>
+
+      {isCritical ? (
+          <div className="handoff-lines">
+            <p><strong>Flagged —</strong> critical anomaly</p>
+            <p><strong>Unconfirmed —</strong> cause</p>
+            <p>
+              <strong>What an engineer would verify —</strong> readings, units,
+              threshold decision, and supporting evidence.
+            </p>
+            <p className="handoff-guidance">
+              Guidance, not a recorded action.
+            </p>
+          </div>
+      ) : (
+          <div className="normal-handoff">
+            <h3>No engineer review is required in this fixture.</h3>
+            <p>
+              The recorded fields show normal severity, no diagnosis call, and a
+              review status of not required.
+            </p>
+            <code>
+              severity: {selectedCase.severity} · diagnosis_called: {String(selectedCase.diagnosis_called)} · review_status: {selectedCase.review_status}
+            </code>
+          </div>
+      )}
+
+      <details className="review-guidance">
+          <summary>What would a reviewer verify?</summary>
+          <p>Guidance only — these are not completed checks.</p>
+          <ul>
+            <li>Sensor reading and unit associated with the anomaly.</li>
+            <li>The applicable threshold and how the decision was made.</li>
+            <li>Cited evidence supporting or contradicting the proposed cause.</li>
+          </ul>
+      </details>
+    </section>
   )
 }
 

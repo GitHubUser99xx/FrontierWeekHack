@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 128" role="img" aria-labelledby="title description">
+  <title id="title">Illustrative aircraft silhouette</title>
+  <desc id="description">An original generic aircraft silhouette for decoration. No aircraft component is identified.</desc>
+  <path d="M37 78c0-4 3-7 8-8l105-14 40-42c4-4 10-5 16-2l4 2-23 39 100-13 31 16c3 2 2 6-2 7l-140 15-35 33c-4 4-10 5-15 2l-4-2 19-32-82 9c-9 1-17-2-22-8z" fill="#dbeaf6" stroke="#1b4e79" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="m171 58 45-45m-26 68-34 34" fill="none" stroke="#2e75ae" stroke-linecap="round" stroke-width="3"/>
+  <path d="M42 96h276" fill="none" stroke="#9bb6cc" stroke-dasharray="4 8" stroke-linecap="round" stroke-width="2"/>
+  <circle cx="276" cy="31" r="8" fill="#f2c45c" stroke="#855800" stroke-width="2"/>
+</svg>
