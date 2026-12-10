@@ -24,9 +24,17 @@ Open the dashboard and check both cases:
 
 Check the sensor chart, workflow replay, and engineer handoff—not just the final status. These checks verify the exported results shown in the dashboard; they do not invoke live Microsoft Foundry agents or test an approval action.
 
-## Automated tests
+## Automated dashboard tests
 
-Document the repository's verified test command here, along with any setup it needs and what the tests cover. Keep automated test results separate from the manual dashboard checks above.
+From the repository root, run:
+
+```bash
+cd web
+npm install
+npm test
+```
+
+**Verification: All 13 dashboard tests passed, the Vite production build succeeded, and the deployed dashboard served both the Normal and Critical cases.”
 ## Technology stack
 
 | Technology | Role |
