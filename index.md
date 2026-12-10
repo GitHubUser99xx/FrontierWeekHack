@@ -11,13 +11,12 @@ By the end, you won't just understand how agents work — you'll have built one 
 
 ## Choose Your Scenario
 
-All three scenarios use the same five-challenge structure. Pick whichever industry fits your interest.
+Both scenarios use the same five-challenge structure. Pick whichever industry fits your interest.
 
 | Scenario | Domain | What You Build |
 |----------|--------|----------------|
 | [🏭 Factory](./factory/README.md) | Predictive Maintenance | Anomaly Detection + Fault Diagnosis agents |
 | [📋 Claims](./claims/README.md) | Insurance Processing | Claims Triage + Claims Decision agents |
-| [📞 Call Center](./callcenter/README.md) | Customer Support | Intent Classification + Resolution Advisor agents |
 
 ## Challenge Structure
 
@@ -40,7 +39,7 @@ Every scenario follows the same five challenges:
 
 ## Getting Started
 
-1. Clone this repo and pick a scenario folder (`factory/`, `claims/`, or `callcenter/`)
+1. Clone this repo and pick a scenario folder (`factory/` or `claims/`)
 2. Start with **Challenge 0** — it provisions everything you need
 3. Work through challenges 1–4 in order; each builds on the previous one
 4. The `agents.py` and `deploy.py` scripts are ready to run — read the README in each challenge folder for what to do
