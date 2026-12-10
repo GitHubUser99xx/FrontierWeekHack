@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "mode": "scripted replay",
+  "cases": {
+    "normal": {
+      "case_id": "normal",
+      "severity": "normal",
+      "diagnosis_called": false,
+      "diagnosis": "not needed",
+      "review_status": "not required",
+      "trace_events": [
+        "Diagnosis skipped"
+      ]
+    },
+    "critical_missing_evidence": {
+      "case_id": "critical_missing_evidence",
+      "severity": "critical",
+      "diagnosis_called": true,
+      "diagnosis": "cause unconfirmed",
+      "review_status": "pending engineer review",
+      "trace_events": [
+        "Critical anomaly detected",
+        "No supporting evidence"
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+:root {
+  color-scheme: dark;
+  --canvas: #06111a;
+  --panel: #0a1924;
+  --line: rgba(133, 171, 183, 0.17);
+  --text-primary: #edf3f2;
+  --text-muted: #9cabb0;
+  --text-dim: #71838b;
+  --teal: #62dccf;
+  --teal-dim: rgba(98, 220, 207, 0.42);
+  --amber-bright: #f0c27c;
+  --critical: #ff6868;
+  --font-display: "Aptos Display", "Bahnschrift", "Arial Narrow", sans-serif;
+  --font-editorial: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-body: "Avenir Next", "Segoe UI Variable", "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+  background: var(--canvas);
+  font-optical-sizing: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+summary,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--canvas);
+  background: var(--teal);
+}
