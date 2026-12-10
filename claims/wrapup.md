@@ -33,7 +33,7 @@ Want to take the ClaimSight system further? Here are some directions:
 - **Improve evaluation** — add task-specific evaluators (e.g., "did the agent correctly flag a claim with a fraud score above 0.7?") alongside the generic coherence scores
 - **Set up CI/CD** — run your evaluation dataset automatically on every prompt change using GitHub Actions and fail the build if quality scores drop below a threshold
 - **Explore fine-tuning** — use your traced claim decisions as training data to fine-tune a smaller model for the initial triage step
-- **Try another scenario** — the [Factory](../factory/README.md) and [Call Center](../callcenter/README.md) scenarios cover predictive maintenance and customer support using the same lifecycle
+- **Try another scenario** — the [Factory](../factory/README.md) scenario covers predictive maintenance using the same lifecycle
 
 ---
 
